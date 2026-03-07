@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lookbook-db
+    environment:
+      POSTGRES_USER: lookbook
+      POSTGRES_PASSWORD: lookbook
+      POSTGRES_DB: lookbook
+    ports:
+      - "5800:5432"
+    volumes:
+      - lookbook_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lookbook -d lookbook"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ../../apps/api
+      dockerfile: Dockerfile
+    container_name: lookbook-api
+    environment:
+      DATABASE_URL: "postgresql://lookbook:lookbook@postgres:5432/lookbook"
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      WEB_ORIGIN: "http://localhost:5173"
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../../apps/web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "http://localhost:3000"
+        VITE_AUTH0_DOMAIN: "erins-lookbook.us.auth0.com"
+        VITE_AUTH0_CLIENT_ID: "SWuxXFH5zjBolOb0wLny2HmEzQk6kVtz"
+    container_name: lookbook-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  lookbook_pgdata:

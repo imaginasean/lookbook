@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  auth0UserId  String   @unique @map("auth0_user_id")
+  email        String
+  displayName  String?  @map("display_name")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+}
+
+model Collection {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  subtitle       String?
+  description    String?
+  season         String?
+  heroImageUrl   String?       @map("hero_image_url")
+  heroImageAlt   String?       @map("hero_image_alt")
+  status         String        @default("DRAFT")
+  publishedAt    DateTime?     @map("published_at")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+  looks          Look[]
+}
+
+model Look {
+  id             String    @id @default(cuid())
+  collectionId   String    @map("collection_id")
+  collection     Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  slug           String
+  title          String
+  summary        String?
+  stylingNote    String?   @map("styling_note")
+  sortOrder      Int       @default(0) @map("sort_order")
+  heroImageUrl   String?   @map("hero_image_url")
+  heroImageAlt   String?   @map("hero_image_alt")
+  palette        String?
+  materials      String?
+  priceCue       String?   @map("price_cue")
+  status         String    @default("DRAFT")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  articles       Article[]
+
+  @@unique([collectionId, slug])
+}
+
+model Article {
+  id           String          @id @default(cuid())
+  lookId       String          @map("look_id")
+  look         Look            @relation(fields: [lookId], references: [id], onDelete: Cascade)
+  name         String
+  category     String?
+  colorPalette String?         @map("color_palette")
+  material     String?
+  layerType    String?         @map("layer_type")
+  notes        String?
+  imageUrl     String?         @map("image_url")
+  imageAlt     String?         @map("image_alt")
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+  weatherProfile WeatherProfile?
+}
+
+model WeatherProfile {
+  id               String   @id @default(cuid())
+  articleId        String   @unique @map("article_id")
+  article          Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  temperatureMinF  Int?     @map("temperature_min_f")
+  temperatureMaxF  Int?     @map("temperature_max_f")
+  precipitationOk  Boolean  @default(true) @map("precipitation_ok")
+  windOk           Boolean  @default(true) @map("wind_ok")
+  humidityNotes    String?  @map("humidity_notes")
+  occasionNotes    String?  @map("occasion_notes")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+}

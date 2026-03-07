@@ -1,13 +1,63 @@
-# Fashion Landing Page Example
+# Lookbook
 
-A polished **fashion landing page** built with the **D3 animated interactive websites** skill. The example now leans into a more editorial art direction: premium stock photography, layered hero motion, and a lookbook that drives a synced feature panel.
+Monorepo: React 19 + Vite + Auth0 (web), Fastify + Prisma + Postgres (API), shared types. The original static prototype remains at the repo root (`index.htm`, `lookbook.js`, `hero-viz.js`).
 
-## How to run
+## Run with Docker (recommended)
+
+Start the whole stack (Postgres, API, web) and tear it down in one place:
+
+```bash
+npm run docker:up
+```
+
+- **Web:** http://localhost:5173
+- **API:** http://localhost:3000 (health: `GET /health`, collections: `GET /api/collections`)
+
+In your Auth0 application (erins-lookbook), use **http://localhost:5173** for:
+- **Application Login URI** / **Allowed Callback URLs**
+- **Allowed Logout URLs**
+
+To seed the database after first start (optional):
+
+```bash
+docker compose -f infra/docker/docker-compose.yml exec api node dist/prisma/seed.js
+```
+
+Stop and remove containers:
+
+```bash
+npm run docker:down
+```
+
+---
+
+## Development (local processes)
+
+1. **Start Postgres only** (port 5800):
+   ```bash
+   npm run db:up
+   ```
+
+2. **API** – from repo root:
+   ```bash
+   cp apps/api/.env.example apps/api/.env
+   npm run db:migrate
+   npm run db:seed
+   npm run dev:api
+   ```
+   API runs at `http://localhost:3000`.
+
+3. **Web** – in another terminal:
+   ```bash
+   npm run dev:web
+   ```
+   App runs at `http://localhost:5173`.
+
+## Legacy static prototype
 
 Open `index.html` directly in a browser, or serve the folder:
 
 ```bash
-cd fashion-landing-example
 npx serve .
 # or: python3 -m http.server 8080
 ```
