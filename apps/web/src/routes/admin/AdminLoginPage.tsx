@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { useAuth0 } from "@auth0/auth0-react"
+import { Button } from "@/components/ui/button"
 
 export function AdminLoginPage() {
   const { isAuthenticated, isLoading, loginWithRedirect } = useAuth0()
@@ -36,28 +37,32 @@ export function AdminLoginPage() {
             Sign in with Auth0 to manage collections, looks, and articles.
           </p>
           <div className="admin-actions">
-            <button
+            <Button
               type="button"
-              className="btn-editorial btn-editorial--primary"
+              variant="default"
+              className="admin-btn admin-btn--primary"
               onClick={() =>
                 loginWithRedirect({
+                  appState: { returnTo: "/admin/collections" },
                   authorizationParams: { screen_hint: "login" },
                 })
               }
             >
               Log in
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="btn-editorial"
+              variant="outline"
+              className="admin-btn"
               onClick={() =>
                 loginWithRedirect({
+                  appState: { returnTo: "/admin/collections" },
                   authorizationParams: { screen_hint: "signup" },
                 })
               }
             >
               Sign up
-            </button>
+            </Button>
           </div>
         </div>
       </div>

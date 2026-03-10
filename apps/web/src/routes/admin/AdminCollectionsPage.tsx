@@ -156,7 +156,7 @@ export function AdminCollectionsPage() {
                 {selectedCollection ? "Edit Collection" : "Create Collection"}
               </h2>
               {selectedCollection && (
-                <Button type="button" variant="ghost" onClick={handleCreateMode}>
+                <Button type="button" variant="outline" className="admin-btn admin-create-new" onClick={handleCreateMode}>
                   Create new
                 </Button>
               )}
@@ -230,7 +230,7 @@ export function AdminCollectionsPage() {
                   {submitError}
                 </p>
               )}
-              <Button type="submit" className="btn-editorial btn-editorial--primary" disabled={submitting}>
+              <Button type="submit" variant="default" className="admin-btn admin-btn--primary" disabled={submitting}>
                 {submitting
                   ? selectedCollection
                     ? "Saving…"

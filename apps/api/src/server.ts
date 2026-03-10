@@ -10,6 +10,7 @@ const app = Fastify({ logger: true })
 await app.register(cors, {
   origin: process.env.WEB_ORIGIN ?? "http://localhost:5173",
   credentials: true,
+  methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 })
 await app.register(sensible)
 

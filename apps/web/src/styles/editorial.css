@@ -696,6 +696,43 @@
   margin-bottom: 14px;
 }
 
+.editorial .admin-btn {
+  min-height: 44px;
+  border-radius: 999px;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--eclat-text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.editorial .admin-btn:hover {
+  border-color: color-mix(in oklab, var(--eclat-accent) 55%, transparent);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--eclat-text);
+}
+
+.editorial .admin-btn:focus-visible {
+  border-color: var(--eclat-accent);
+  box-shadow: 0 0 0 2px rgba(216, 179, 122, 0.35);
+}
+
+.editorial .admin-btn--primary {
+  border-color: transparent;
+  background: var(--eclat-accent);
+  color: #111;
+}
+
+.editorial .admin-btn--primary:hover {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--eclat-accent) 90%, #fff);
+  color: #111;
+}
+
+.editorial .admin-create-new {
+  min-height: 40px;
+}
+
 .editorial .admin-form {
   display: grid;
   gap: 12px;

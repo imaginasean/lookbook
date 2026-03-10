@@ -1,5 +1,6 @@
 import { Outlet, Link, NavLink, useNavigate } from "react-router-dom"
 import { useAuth0 } from "@auth0/auth0-react"
+import { Button } from "@/components/ui/button"
 
 export function AdminLayout() {
   const { isAuthenticated, logout } = useAuth0()
@@ -28,9 +29,9 @@ export function AdminLayout() {
               Admin
             </NavLink>
             {isAuthenticated && (
-              <button type="button" className="btn-editorial" onClick={handleLogout}>
+              <Button type="button" variant="outline" className="admin-btn" onClick={handleLogout}>
                 Logout
-              </button>
+              </Button>
             )}
           </nav>
         </div>
